@@ -99,8 +99,15 @@ def process_command(text: str) -> dict:
     """Process text through the full pipeline and return results."""
     t_start = time.perf_counter()
 
-    # Parse intent
-    cmd = parser.parse(text)
+    # Try rule-based parser first (instant, no Ollama needed)
+    cmd = parser.parse_without_llm(text)
+    parse_method = "Rule-Based"
+
+    # Fall back to LLM if rule-based couldn't match
+    if cmd is None:
+        cmd = parser.parse(text)
+        parse_method = "LLM (Ollama)"
+
     t_llm = time.perf_counter()
 
     # Serialize to binary frame
