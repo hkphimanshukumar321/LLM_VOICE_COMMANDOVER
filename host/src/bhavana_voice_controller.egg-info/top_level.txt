@@ -1,6 +1,0 @@
-__init__
-config
-llm
-main
-serial_comm
-stt
